@@ -1,6 +1,15 @@
 import crypto from 'crypto';
 
-const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
+const EPHEMERAL_FALLBACK_SECRET = crypto
+  .createHash('sha256')
+  .update(
+    process.env.VERCEL_PROJECT_ID ||
+      process.env.GOOGLE_CLIENT_SECRET ||
+      process.env.ADMIN_BOOTSTRAP_SECRET ||
+      process.env.VERCEL_URL ||
+      crypto.randomBytes(32).toString('hex')
+  )
+  .digest('hex');
 
 function getSessionSecret(): string {
   const envSecret = process.env.AUTH_SECRET?.trim();

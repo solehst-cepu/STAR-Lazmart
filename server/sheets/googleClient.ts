@@ -8,7 +8,9 @@ import { ALL_WORKSHEETS, WORKSHEET_SCHEMAS, WorksheetName } from './schema';
 const SHEETS_BASE_URL = 'https://sheets.googleapis.com/v4/spreadsheets';
 const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets';
-const WORKSPACE_LINK_FILE = path.join(process.cwd(), '.star-workspace-sheet.json');
+const WORKSPACE_LINK_FILE = process.env.VERCEL
+  ? '/tmp/.star-workspace-sheet.json'
+  : path.join(process.cwd(), '.star-workspace-sheet.json');
 
 interface CachedToken {
   accessToken: string;

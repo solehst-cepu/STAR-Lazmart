@@ -90,8 +90,19 @@ authRouter.get('/status', async (req: AuthenticatedRequest, res: Response) => {
       settings: settingsMap,
     });
   } catch (err) {
+    const rawMsg = err instanceof Error ? err.message : '';
+    let safeDetail = 'Gagal memeriksa status autentikasi.';
+    if (/DECODER|PEM|private key/i.test(rawMsg)) {
+      safeDetail = 'Format GOOGLE_PRIVATE_KEY pada server tidak valid. Pastikan baris baru menggunakan \\n.';
+    } else if (/PERMISSION_DENIED|403/i.test(rawMsg)) {
+      safeDetail = 'Akses Service Account ke Google Spreadsheet ditolak (403). Pastikan file sudah dibagikan sebagai Editor.';
+    } else if (/NOT_FOUND|404/i.test(rawMsg)) {
+      safeDetail = 'GOOGLE_SPREADSHEET_ID tidak ditemukan (404). Periksa kembali ID spreadsheet.';
+    } else if (rawMsg) {
+      safeDetail = `Gagal memeriksa status autentikasi: ${rawMsg.slice(0, 140)}`;
+    }
     return res.status(500).json({
-      error: 'Gagal memeriksa status autentikasi.',
+      error: safeDetail,
     });
   }
 });

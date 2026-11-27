@@ -39,5 +39,13 @@ export function createStarApp() {
   app.use('/api', apiRouter);
   app.use('/api', financeAdminRouter);
 
+  // Final JSON error handler so API errors never leak raw HTML 500
+  app.use((err: unknown, _req: Request, res: Response, _next: express.NextFunction) => {
+    const message = err instanceof Error ? err.message : 'Terjadi kesalahan internal pada server.';
+    if (!res.headersSent) {
+      res.status(500).json({ error: message });
+    }
+  });
+
   return app;
 }

@@ -23,6 +23,7 @@ class StarDatabase {
   private cache = new Map<WorksheetName, CacheEntry>();
   private writeQueue: Promise<unknown> = Promise.resolve();
   private lastConnectionError: { time: string; message: string } | null = null;
+  private autoInitAttempted = false;
 
   public getMode(): 'google_sheets' | 'sandbox' {
     return isGoogleSheetsConfigured() ? 'google_sheets' : 'sandbox';
@@ -105,6 +106,22 @@ class StarDatabase {
         this.lastConnectionError = null;
       } catch (err) {
         const msg = err instanceof Error ? err.message : 'Gagal membaca Google Sheets';
+        if (!this.autoInitAttempted && /unable to parse range/i.test(msg)) {
+          this.autoInitAttempted = true;
+          try {
+            await this.initializeGoogleSheetsDatabase(false);
+            const retryMap = await batchGetWorksheets(toFetch);
+            for (const ws of toFetch) {
+              const parsed = this.parseSheetRows(ws, retryMap[ws] || []);
+              this.cache.set(ws, { rows: parsed, fetchedAt: Date.now() });
+              out[ws] = parsed.map((r) => ({ ...r }));
+            }
+            this.lastConnectionError = null;
+            return out;
+          } catch {
+            // Fall through and record error
+          }
+        }
         this.lastConnectionError = { time: nowIsoJakarta(), message: msg };
         throw err;
       }
