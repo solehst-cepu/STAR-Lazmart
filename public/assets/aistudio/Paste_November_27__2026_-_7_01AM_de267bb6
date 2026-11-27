@@ -1,0 +1,2843 @@
+# MASTER DEVELOPMENT PROMPT
+# STAR LAZUARDI
+## Student Transportation & Assisted Rides
+### Transportasi dan Pendampingan Siswa
+
+Tagline: Safe Rides, Brighter Futures.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+Buatkan aplikasi portal web profesional, modern, responsive, aman, dan siap digunakan secara operasional dengan nama:
+
+**STAR — Student Transportation & Assisted Rides**
+
+Transportasi dan Pendampingan Siswa.
+
+Aplikasi STAR merupakan sistem informasi terintegrasi di bawah pengelolaan General Affairs Lazuardi untuk mengelola seluruh kegiatan layanan antar jemput, transportasi, pendampingan, dan keselamatan siswa jenjang TK, SD, dan SMP.
+
+Gunakan file `RESOURCES DATA ANTARA JEMPUT.xlsx` sebagai referensi struktur data, absensi, tarif, tagihan, dan kebutuhan operasional.
+
+STAR harus menggantikan proses administrasi manual menggunakan Excel menjadi sebuah sistem digital terpusat dengan database Google Sheets.
+
+Aplikasi bukan sekadar prototype, mockup, landing page, atau dashboard dengan dummy data.
+
+Bangun aplikasi yang benar-benar berfungsi, memiliki autentikasi, database persisten, validasi data, pengaturan hak akses, dan dapat digunakan setelah deployment ke Vercel.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Gunakan teknologi berikut:
+
+- Development Platform: Google AI Studio.
+- Source Code Repository: GitHub.
+- Hosting and Deployment: Vercel.
+- Primary Database: Google Sheets.
+- Database Integration: Google Sheets API v4.
+- Frontend: Next.js dengan TypeScript.
+- Backend: Next.js Route Handlers atau API Routes.
+- Authentication: Google OAuth dan Internal Account.
+- UI Styling: Tailwind CSS.
+- UI Components: shadcn/ui atau komponen profesional yang kompatibel.
+- Icons: Lucide Icons.
+- Charts: Recharts.
+- Excel Processing: SheetJS atau ExcelJS.
+- PDF Export: jsPDF atau library PDF yang kompatibel.
+- Timezone: Asia/Jakarta.
+- Currency: Indonesian Rupiah (IDR).
+- Language: Bahasa Indonesia.
+- Date Display: DD/MM/YYYY.
+
+Gunakan versi library yang stabil dan kompatibel dengan Vercel.
+
+Gunakan arsitektur modular agar setiap modul dapat dikembangkan secara independen.
+
+Ketentuan:
+
+- Google Sheets merupakan database utama.
+- Jangan menggunakan Firebase atau Supabase.
+- Jangan menggunakan localStorage sebagai database utama.
+- Jangan menyimpan data operasional hanya dalam memory.
+- Jangan mewajibkan Gemini API untuk menjalankan aplikasi.
+- Seluruh fungsi operasional harus tetap berjalan tanpa layanan AI berbayar.
+- Jangan menggunakan file system lokal Vercel sebagai tempat penyimpanan permanen.
+- Usahakan biaya operasional dapat menggunakan layanan free tier selama kuota dan ketentuan penggunaan mendukung.
+
+---
+
+# 3. OBJECTIVES
+
+Tujuan utama STAR:
+
+1. Digitalisasi administrasi antar jemput siswa.
+2. Pengelolaan data siswa peserta antar jemput.
+3. Pengelolaan pengemudi dan petugas pendamping.
+4. Pengelolaan kendaraan antar jemput.
+5. Pengelolaan wilayah dan rute perjalanan.
+6. Pengaturan penempatan siswa.
+7. Pencatatan absensi berangkat dan pulang.
+8. Monitoring aktivitas kendaraan.
+9. Monitoring keselamatan dan pendampingan siswa.
+10. Pencatatan serah terima siswa.
+11. Pengelolaan tarif layanan.
+12. Perhitungan tagihan bulanan.
+13. Perhitungan fee Lazuardi.
+14. Pencatatan pembayaran jika diperlukan.
+15. Pengelolaan kendala dan insiden perjalanan.
+16. Penyediaan laporan operasional dan keuangan.
+17. Penyimpanan riwayat layanan siswa.
+18. Pengurangan pekerjaan administratif manual.
+19. Peningkatan kualitas dan akuntabilitas layanan.
+20. Penyediaan data untuk evaluasi General Affairs.
+
+---
+
+# 4. BRAND IDENTITY AND UI/UX
+
+Gunakan identitas visual berikut:
+
+- Application Name: STAR.
+- Full Name: Student Transportation & Assisted Rides.
+- Subtitle: Transportasi dan Pendampingan Siswa.
+- Tagline: Safe Rides, Brighter Futures.
+- Organization: Lazuardi General Affairs.
+- Planned Domain: star.lazuardi.sch.id.
+
+Color palette:
+
+- Primary Blue: #1755CE.
+- Dark Navy: #142B4A.
+- Gold Accent: #E7BE55.
+- White: #FFFFFF.
+- Light Gray: #F5F7FA.
+- Success Green: #16A34A.
+- Warning Orange: #F59E0B.
+- Danger Red: #DC2626.
+
+Gunakan logo berupa kombinasi simbol bintang dan kendaraan dengan desain minimalis, profesional, dan mudah dikenali.
+
+Sediakan pengaturan untuk mengganti logo aplikasi dan logo sekolah.
+
+Gunakan tampilan modern seperti enterprise management dashboard.
+
+UI harus memiliki:
+
+- Collapsible sidebar.
+- Top navigation bar.
+- Breadcrumb.
+- Dashboard cards.
+- Interactive charts.
+- Professional tables.
+- Search bar.
+- Filter panel.
+- Modal dan drawer.
+- Loading skeleton.
+- Toast notification.
+- Confirmation dialog.
+- Empty state.
+- Error state.
+- Responsive mobile navigation.
+
+Hindari:
+
+- Desain yang terlihat seperti prototype.
+- Gradient berlebihan.
+- Penggunaan warna terlalu banyak.
+- Sidebar terlalu lebar.
+- Font terlalu besar.
+- Kartu informasi yang menghabiskan ruang.
+- Animasi yang tidak diperlukan.
+- Perpindahan halaman yang menyebabkan tampilan berkedip.
+
+Setiap menu dan submenu harus memiliki URL tersendiri.
+
+Seluruh tabel utama harus mendukung:
+
+- Search.
+- Filter.
+- Sorting.
+- Pagination.
+- Show/hide columns.
+- Export Excel sesuai hak akses.
+- Export PDF sesuai hak akses.
+- Print.
+- Muat Ulang.
+
+Gunakan istilah Muat Ulang, bukan Segarkan.
+
+---
+
+# 5. USER ROLES AND ACCESS CONTROL
+
+Buat enam role pengguna dengan hak akses yang dapat dikonfigurasi.
+
+## A. Super Admin
+
+Memiliki akses penuh:
+
+- Seluruh modul.
+- Manajemen pengguna.
+- Pengaturan hak akses.
+- Master data.
+- Operasional.
+- Keselamatan siswa.
+- Tarif dan billing.
+- Fee Lazuardi.
+- Laporan.
+- Audit log.
+- Backup.
+- Restore.
+- Pengaturan database.
+
+## B. Admin General Affairs
+
+Memiliki akses:
+
+- Dashboard operasional.
+- Data siswa.
+- Data pengemudi.
+- Data pendamping.
+- Data kendaraan.
+- Data wilayah dan rute.
+- Penempatan siswa.
+- Jadwal perjalanan.
+- Absensi.
+- Verifikasi absensi.
+- Pemeriksaan kendaraan.
+- Perubahan layanan.
+- Kendaraan pengganti.
+- Laporan kendala.
+- Laporan operasional.
+
+Hak akses terhadap tarif dan tagihan dapat diaktifkan oleh Super Admin.
+
+## C. Pengemudi
+
+Memiliki akses terbatas:
+
+- Dashboard pengemudi.
+- Daftar siswa yang ditugaskan.
+- Jadwal perjalanan.
+- Rute perjalanan.
+- Alamat siswa yang ditugaskan.
+- Kontak orang tua siswa yang ditugaskan.
+- Absensi berangkat.
+- Absensi pulang.
+- Checklist kendaraan.
+- Konfirmasi siswa naik dan turun.
+- Pelaporan kendala.
+- Riwayat perjalanan sendiri.
+
+Pengemudi tidak boleh mengakses data keuangan, tarif, fee Lazuardi, atau data siswa di luar penugasannya.
+
+## D. Petugas Pendamping
+
+Memiliki akses:
+
+- Daftar siswa yang ditugaskan.
+- Jadwal pendampingan.
+- Checklist keselamatan.
+- Absensi siswa.
+- Konfirmasi siswa naik kendaraan.
+- Konfirmasi siswa turun kendaraan.
+- Serah terima siswa.
+- Catatan pendampingan.
+- Laporan insiden.
+
+Role pendamping bersifat opsional karena tidak semua kendaraan harus memiliki petugas pendamping terpisah.
+
+Jika tidak ada pendamping, tugas yang relevan dapat dilakukan pengemudi sesuai pengaturan General Affairs.
+
+## E. Finance
+
+Memiliki akses:
+
+- Master tarif.
+- Tagihan bulanan.
+- Koreksi tagihan.
+- Fee Lazuardi.
+- Rekap pengemudi atau mitra.
+- Pembayaran.
+- Piutang.
+- Laporan keuangan.
+- Export laporan keuangan.
+
+Finance tidak dapat mengubah absensi secara langsung.
+
+## F. Manajemen Sekolah
+
+Akses read-only terhadap:
+
+- Dashboard.
+- Statistik layanan.
+- Rekap operasional.
+- Rekap keselamatan.
+- Laporan bulanan.
+- Laporan keuangan sesuai hak akses.
+
+Tidak memiliki akses edit atau hapus data.
+
+Seluruh hak akses harus divalidasi di backend.
+
+Jangan hanya menyembunyikan menu pada frontend.
+
+Terapkan pembatasan berdasarkan role, unit sekolah, kendaraan, dan penugasan pengguna.
+
+---
+
+# 6. AUTHENTICATION SYSTEM
+
+Sediakan dua metode autentikasi.
+
+## Google Single Sign-On
+
+Untuk pegawai internal Lazuardi.
+
+Domain yang diizinkan:
+
+`@lazuardi.sch.id`
+
+Ketentuan:
+
+- Pengguna harus terdaftar pada master pengguna.
+- Domain sekolah saja tidak otomatis memberikan akses.
+- Role ditentukan dari database.
+- Pengguna nonaktif tidak dapat login.
+- Validasi email dan domain dilakukan di backend.
+
+## Internal Account
+
+Untuk pengemudi, pendamping, atau pengguna yang tidak memiliki akun Google sekolah.
+
+Akun dibuat oleh Super Admin.
+
+Field:
+
+- Username.
+- Password.
+- Nama pengguna.
+- Role.
+- Status akun.
+- Referensi pengemudi atau pendamping.
+
+Gunakan password hashing yang aman seperti bcrypt atau Argon2.
+
+Sediakan fitur:
+
+- Login.
+- Logout.
+- Ubah password.
+- Reset password oleh administrator.
+- Wajib mengganti password awal.
+- Aktivasi akun.
+- Deaktivasi akun.
+- Session expiration.
+- Pembatasan percobaan login.
+- Login activity.
+
+Gunakan secure HTTP-only cookies.
+
+Jangan menyimpan password dalam bentuk plaintext.
+
+Jangan menampilkan password kepada administrator setelah dibuat.
+
+---
+
+# 7. MAIN MENU STRUCTURE
+
+Buat struktur menu berikut.
+
+## DASHBOARD
+
+- Overview.
+- Monitoring Harian.
+- Executive Dashboard.
+
+## MASTER DATA
+
+- Data Siswa.
+- Data Orang Tua/Wali.
+- Data Pengemudi.
+- Data Pendamping.
+- Data Kendaraan.
+- Data Wilayah.
+- Data Rute.
+- Jenis Layanan.
+- Tarif Layanan.
+- Kalender Operasional.
+
+## OPERASIONAL
+
+- Penempatan Siswa.
+- Jadwal Antar Jemput.
+- Perjalanan Harian.
+- Absensi Harian.
+- Rekap Absensi Bulanan.
+- Perubahan Layanan.
+- Kendaraan Pengganti.
+
+## STAR CARE
+
+- Checklist Keselamatan.
+- Pendampingan Siswa.
+- Serah Terima Siswa.
+- Pemeriksaan Kendaraan.
+- Insiden dan Kendala.
+- Kontak Darurat.
+
+## BILLING & FINANCE
+
+- Tagihan Bulanan.
+- Koreksi Tagihan.
+- Fee Lazuardi.
+- Rekap Pengemudi/Mitra.
+- Pembayaran.
+- Rekap Piutang.
+
+## REPORTS
+
+- Laporan Siswa.
+- Laporan Pengemudi.
+- Laporan Kendaraan.
+- Laporan Rute.
+- Laporan Absensi.
+- Laporan Keselamatan.
+- Laporan Tagihan.
+- Laporan Fee.
+- Laporan Bulanan.
+- Executive Summary.
+
+## ADMINISTRATION
+
+- Manajemen Pengguna.
+- Hak Akses.
+- Import Data.
+- Audit Log.
+- Backup Data.
+- Pengaturan Sistem.
+
+Tampilkan menu sesuai role pengguna.
+
+Pengemudi dan pendamping menggunakan layout mobile yang sederhana, bukan seluruh sidebar administrator.
+
+---
+
+# 8. DASHBOARD OVERVIEW
+
+Buat dashboard utama yang menampilkan:
+
+## Ringkasan peserta
+
+- Total siswa aktif.
+- Total siswa TK.
+- Total siswa SD.
+- Total siswa SMP.
+- Siswa baru bulan ini.
+- Siswa berhenti bulan ini.
+- Siswa layanan BP.
+- Siswa layanan B.
+- Siswa layanan P.
+- Siswa layanan khusus.
+
+## Ringkasan kendaraan
+
+- Total kendaraan.
+- Kendaraan aktif.
+- Kendaraan Off.
+- Kendaraan maintenance.
+- Kendaraan pengganti.
+- Total kapasitas.
+- Tingkat keterisian kendaraan.
+- Pengemudi aktif.
+- Pendamping aktif.
+
+## Ringkasan operasional
+
+- Perjalanan hari ini.
+- Perjalanan belum dimulai.
+- Perjalanan sedang berlangsung.
+- Perjalanan selesai.
+- Perjalanan terkendala.
+- Absensi berangkat.
+- Absensi pulang.
+- Absensi belum lengkap.
+
+## Ringkasan keselamatan
+
+- Checklist belum dilakukan.
+- Checklist tidak memenuhi ketentuan.
+- Serah terima belum dikonfirmasi.
+- Insiden aktif.
+- Dokumen kendaraan mendekati kedaluwarsa.
+- SIM pengemudi mendekati kedaluwarsa.
+
+## Ringkasan keuangan
+
+Khusus pengguna berwenang:
+
+- Total tagihan bulan berjalan.
+- Total pembayaran.
+- Total tagihan belum dibayar.
+- Total fee Lazuardi.
+- Total koreksi tagihan.
+- Total nilai yang menjadi bagian pengemudi atau mitra.
+
+## Grafik
+
+- Distribusi siswa berdasarkan jenjang.
+- Distribusi siswa berdasarkan jenis layanan.
+- Jumlah siswa per kendaraan.
+- Tingkat keterisian kendaraan.
+- Distribusi siswa per wilayah.
+- Tren peserta bulanan.
+- Tren absensi.
+- Tren tagihan.
+- Tren fee Lazuardi.
+- Tren insiden dan kendala.
+
+Sediakan filter global:
+
+- Tahun ajaran.
+- Tahun kalender.
+- Bulan.
+- Rentang tanggal.
+- Jenjang.
+- Wilayah.
+- Kendaraan.
+- Pengemudi.
+
+Dashboard harus mengambil data aktual dari database.
+
+Jangan menampilkan angka hardcoded.
+
+---
+
+# 9. MASTER DATA SISWA
+
+Gunakan file Excel sumber sebagai referensi.
+
+Field data:
+
+- Student UUID.
+- ID siswa atau NIS.
+- Nama lengkap.
+- Nama panggilan.
+- Jenjang.
+- Tingkat kelas.
+- Nama kelas.
+- Tahun ajaran.
+- Nama orang tua atau wali.
+- Nomor telepon utama.
+- Nomor telepon alternatif.
+- Alamat penjemputan.
+- Alamat pengantaran.
+- Wilayah.
+- Tanggal mulai layanan.
+- Tanggal berhenti layanan.
+- Status siswa.
+- Catatan operasional.
+- Catatan kebutuhan pendampingan yang relevan.
+
+Status siswa:
+
+- Aktif.
+- Nonaktif.
+- Berhenti sementara.
+- Lulus.
+- Mengundurkan diri.
+
+Gunakan UUID sebagai primary key internal.
+
+ID siswa sekolah tetap disimpan sebagai identitas eksternal.
+
+Apabila ID siswa kosong atau tertulis New, sistem harus membuat temporary ID dan menandainya untuk verifikasi.
+
+Jangan menggunakan nama siswa sebagai primary key.
+
+Sediakan fitur:
+
+- Tambah siswa.
+- Edit siswa.
+- Import massal.
+- Nonaktifkan siswa.
+- Aktifkan kembali.
+- Pindah kelas.
+- Perubahan tahun ajaran.
+- Riwayat penempatan kendaraan.
+- Riwayat layanan.
+- Riwayat absensi.
+- Riwayat tagihan.
+- Riwayat perubahan.
+
+Satu siswa dapat memiliki kendaraan, pengemudi, atau rute berbeda untuk keberangkatan dan kepulangan.
+
+Jangan membuat profil siswa duplikat hanya karena siswa menggunakan dua kendaraan.
+
+---
+
+# 10. MASTER DATA ORANG TUA/WALI
+
+Field:
+
+- Guardian ID.
+- Student ID.
+- Nama orang tua/wali.
+- Hubungan dengan siswa.
+- Nomor telepon.
+- Nomor WhatsApp.
+- Email jika tersedia.
+- Alamat.
+- Kontak utama.
+- Kontak darurat.
+- Status pihak yang diizinkan menerima siswa.
+- Catatan.
+
+Satu siswa dapat memiliki lebih dari satu kontak.
+
+Sediakan tombol:
+
+- Hubungi melalui telepon.
+- Buka WhatsApp.
+- Buka alamat.
+
+Gunakan deep link WhatsApp tanpa memerlukan WhatsApp API berbayar.
+
+Jangan mengirim pesan otomatis tanpa otorisasi dan pengaturan yang jelas.
+
+---
+
+# 11. MASTER DATA PENGEMUDI
+
+Field:
+
+- Driver ID.
+- Nama lengkap.
+- Nama panggilan.
+- Nomor telepon.
+- Alamat.
+- Nomor SIM.
+- Jenis SIM.
+- Masa berlaku SIM.
+- Status kemitraan atau kepegawaian.
+- Tanggal mulai.
+- Kendaraan utama.
+- Wilayah layanan.
+- Status.
+- Catatan.
+
+Status:
+
+- Aktif.
+- Nonaktif.
+- Cuti.
+- Pengganti.
+- Berhenti.
+
+Tampilkan:
+
+- Jumlah siswa yang ditugaskan.
+- Jumlah perjalanan.
+- Kendaraan aktif.
+- Wilayah layanan.
+- Kelengkapan absensi.
+- Riwayat checklist.
+- Riwayat insiden.
+
+Sediakan peringatan masa berlaku SIM yang dapat dikonfigurasi, misalnya H-30 dan H-7.
+
+---
+
+# 12. MASTER DATA PENDAMPING
+
+Field:
+
+- Assistant ID.
+- Nama lengkap.
+- Nomor telepon.
+- Kendaraan yang ditugaskan.
+- Pengemudi terkait.
+- Wilayah layanan.
+- Tanggal mulai.
+- Jadwal.
+- Status.
+- Catatan.
+
+Sediakan fitur:
+
+- Penempatan pendamping.
+- Pendamping pengganti.
+- Riwayat penugasan.
+- Monitoring checklist.
+- Riwayat pendampingan.
+
+Modul ini dapat dinonaktifkan apabila tidak diperlukan.
+
+---
+
+# 13. MASTER DATA KENDARAAN
+
+Field:
+
+- Vehicle ID.
+- Kode kendaraan.
+- Nomor polisi.
+- Merek.
+- Model.
+- Jenis kendaraan.
+- Tahun kendaraan.
+- Warna kendaraan.
+- Kapasitas penumpang.
+- Status kepemilikan.
+- Nama pemilik atau mitra jika diperlukan.
+- Pengemudi utama.
+- Pengemudi pengganti.
+- Pendamping.
+- Masa berlaku STNK.
+- Masa berlaku KIR jika berlaku.
+- Status kendaraan.
+- Catatan.
+
+Status:
+
+- Aktif.
+- Off.
+- Maintenance.
+- Pengganti.
+- Nonaktif.
+
+Pertahankan kode kendaraan dari file sumber.
+
+Normalisasi spasi dan kapitalisasi pada kode kendaraan.
+
+Pisahkan kode kendaraan dengan keterangan status seperti Off setelah diverifikasi.
+
+Sediakan fitur:
+
+- Tambah kendaraan.
+- Edit kendaraan.
+- Penggantian pengemudi.
+- Penempatan pendamping.
+- Riwayat penempatan siswa.
+- Riwayat pemeriksaan.
+- Riwayat perbaikan.
+- Riwayat insiden.
+- Riwayat status kendaraan.
+
+Tampilkan indikator kapasitas kendaraan untuk setiap arah perjalanan.
+
+Berikan peringatan apabila penempatan siswa melebihi kapasitas yang diizinkan.
+
+Jangan otomatis memasukkan kendaraan yang berstatus Off atau Maintenance ke jadwal aktif.
+
+---
+
+# 14. MASTER WILAYAH DAN RUTE
+
+Buat pengelolaan wilayah antar jemput.
+
+Field wilayah:
+
+- Area ID.
+- Nama wilayah.
+- Deskripsi.
+- Status.
+
+Field rute:
+
+- Route ID.
+- Kode rute.
+- Nama rute.
+- Wilayah.
+- Kendaraan.
+- Pengemudi.
+- Pendamping.
+- Arah perjalanan.
+- Hari operasional.
+- Estimasi jam mulai.
+- Estimasi jam selesai.
+- Status.
+- Catatan.
+
+Admin dapat:
+
+- Menambah wilayah.
+- Menambah rute.
+- Mengubah kendaraan.
+- Mengatur urutan siswa.
+- Mengatur arah perjalanan.
+- Memindahkan siswa antar rute.
+- Mengatur jadwal berbeda untuk keberangkatan dan kepulangan.
+
+Sediakan tautan Google Maps untuk alamat siswa.
+
+Jangan menggunakan Google Maps API berbayar pada tahap awal.
+
+Tidak perlu live GPS tracking pada tahap awal.
+
+---
+
+# 15. MASTER JENIS LAYANAN
+
+Gunakan kode layanan dari file sumber.
+
+- BP: Berangkat dan Pulang.
+- B: Berangkat.
+- P: Pulang.
+- B+: Layanan khusus yang membutuhkan konfirmasi.
+- P+: Layanan khusus yang membutuhkan konfirmasi.
+
+Jangan hardcode arti B+ dan P+ sebelum administrator menetapkan definisinya.
+
+Field:
+
+- Service ID.
+- Kode layanan.
+- Nama layanan.
+- Deskripsi.
+- Arah perjalanan.
+- Metode penagihan.
+- Status.
+
+Sediakan konfigurasi untuk menambah atau mengubah jenis layanan.
+
+Perubahan definisi tidak boleh mengubah riwayat layanan yang sudah difinalisasi.
+
+---
+
+# 16. MASTER TARIF LAYANAN
+
+Buat tarif layanan yang fleksibel.
+
+Tarif dapat ditentukan berdasarkan:
+
+- Jenis layanan.
+- Wilayah.
+- Rute.
+- Kendaraan.
+- Pengemudi atau mitra.
+- Tahun ajaran.
+- Periode berlaku.
+- Kesepakatan khusus per siswa.
+
+Field:
+
+- Tariff ID.
+- Nama tarif.
+- Jenis layanan.
+- Wilayah.
+- Rute.
+- Tarif dasar.
+- Metode perhitungan.
+- Tanggal efektif.
+- Tanggal akhir berlaku.
+- Status.
+- Catatan.
+
+Dukung metode:
+
+- Tarif tetap bulanan.
+- Tarif berdasarkan perjalanan.
+- Tarif berdasarkan jumlah hari layanan.
+- Tarif bertingkat berdasarkan penggunaan.
+- Prorata berdasarkan tanggal mulai.
+- Tarif khusus.
+- Penyesuaian manual.
+
+Aturan tarif harus dapat dikonfigurasi melalui UI tanpa mengubah source code.
+
+Simpan riwayat perubahan tarif.
+
+Jangan menggunakan tarif terbaru untuk menghitung ulang invoice historis yang sudah difinalisasi.
+
+---
+
+# 17. PENEMPATAN SISWA
+
+Buat modul Student Assignment.
+
+Admin dapat menempatkan siswa berdasarkan:
+
+- Tahun ajaran.
+- Jenis layanan.
+- Kendaraan.
+- Pengemudi.
+- Pendamping.
+- Wilayah.
+- Rute.
+- Arah perjalanan.
+- Tarif.
+- Urutan penjemputan.
+- Tanggal efektif.
+
+Sediakan fitur:
+
+- Penempatan individual.
+- Penempatan massal.
+- Pindah kendaraan.
+- Pindah pengemudi.
+- Pindah rute.
+- Perubahan jenis layanan.
+- Penggantian sementara.
+- Riwayat penempatan.
+
+Contoh:
+
+Siswa A berangkat menggunakan kendaraan L2 dan pulang menggunakan kendaraan K1.
+
+Sistem harus tetap mengenali Siswa A sebagai satu siswa dengan penempatan berbeda untuk setiap arah perjalanan.
+
+Sediakan tampilan:
+
+- Daftar siswa yang belum ditempatkan.
+- Daftar siswa berdasarkan kendaraan.
+- Daftar siswa berdasarkan pengemudi.
+- Daftar siswa berdasarkan rute.
+- Kapasitas kendaraan.
+- Potensi benturan penempatan.
+
+Cegah penempatan ganda yang tidak sah pada tanggal dan arah perjalanan yang sama.
+
+Simpan tanggal efektif setiap perubahan.
+
+---
+
+# 18. KALENDER OPERASIONAL
+
+Buat kalender operasional untuk setiap tahun ajaran.
+
+Admin dapat menentukan:
+
+- Hari sekolah.
+- Hari libur.
+- Libur nasional.
+- Libur semester.
+- Kegiatan khusus.
+- Hari tanpa layanan.
+- Jadwal khusus TK.
+- Jadwal khusus SD.
+- Jadwal khusus SMP.
+- Jadwal khusus kendaraan.
+
+Sistem harus mendukung perubahan jadwal per jenjang.
+
+Hari operasional digunakan untuk:
+
+- Menampilkan jadwal.
+- Membuat daftar absensi.
+- Menghitung jumlah hari operasional.
+- Menghitung prorata jika aturan tersebut diaktifkan.
+
+Jangan otomatis menganggap seluruh hari Senin–Jumat sebagai hari operasional.
+
+---
+
+# 19. JADWAL DAN PERJALANAN HARIAN
+
+Buat modul Daily Trips.
+
+Field:
+
+- Trip ID.
+- Tanggal.
+- Kendaraan.
+- Pengemudi.
+- Pendamping.
+- Rute.
+- Arah perjalanan.
+- Jadwal mulai.
+- Waktu aktual mulai.
+- Waktu aktual selesai.
+- Jumlah siswa dijadwalkan.
+- Status perjalanan.
+- Catatan.
+
+Status:
+
+- Belum dimulai.
+- Siap berangkat.
+- Dalam perjalanan.
+- Selesai.
+- Terkendala.
+- Dibatalkan.
+
+Pengemudi dapat:
+
+1. Membuka jadwal hari ini.
+2. Memilih perjalanan berangkat atau pulang.
+3. Melakukan checklist kendaraan.
+4. Memulai perjalanan.
+5. Mencatat absensi siswa.
+6. Mencatat siswa naik kendaraan.
+7. Mencatat siswa turun kendaraan.
+8. Melaporkan kendala.
+9. Melakukan pemeriksaan akhir.
+10. Menyelesaikan perjalanan.
+
+Jangan menampilkan status perjalanan real-time berbasis GPS jika tidak ada GPS tracking.
+
+Status monitoring berasal dari aktivitas terakhir yang dicatat oleh pengguna.
+
+---
+
+# 20. ABSENSI HARIAN
+
+Buat absensi yang sederhana dan mudah digunakan melalui smartphone.
+
+Pengemudi atau pendamping memilih:
+
+- Tanggal.
+- Kendaraan.
+- Perjalanan Berangkat (B) atau Pulang (P).
+
+Sistem otomatis menampilkan siswa berdasarkan penempatan aktif.
+
+Tampilkan:
+
+- Nama panggilan.
+- Nama lengkap.
+- Kelas.
+- Urutan penjemputan.
+- Status absensi.
+- Catatan.
+- Tombol kontak orang tua jika diperlukan.
+
+Status absensi:
+
+- Menggunakan layanan.
+- Tidak menggunakan layanan.
+- Izin.
+- Sakit.
+- Kendala operasional.
+- Tidak dijadwalkan.
+- Belum diisi.
+
+Sediakan tombol:
+
+- Ya.
+- Tidak.
+- Pilihan status lainnya.
+- Tandai semua menggunakan layanan.
+- Simpan Draft.
+- Submit Absensi.
+
+Penggunaan tombol Tandai Semua harus disertai konfirmasi bahwa pengemudi telah melakukan pemeriksaan aktual.
+
+Bedakan status Belum Diisi dengan Tidak Menggunakan Layanan.
+
+Catat:
+
+- Waktu absensi.
+- Pengguna yang mencatat.
+- Kendaraan.
+- Pengemudi.
+- Pendamping jika ada.
+- Arah perjalanan.
+
+Satu siswa hanya dapat memiliki satu absensi aktif untuk setiap tanggal dan arah perjalanan, kecuali ada pengecualian perjalanan tambahan yang sah.
+
+Setelah absensi disubmit, perubahan dilakukan melalui proses koreksi.
+
+Admin dapat membuka kembali absensi dengan alasan yang wajib dicatat.
+
+Sediakan indikator:
+
+- Total siswa.
+- Sudah diisi.
+- Belum diisi.
+- Menggunakan layanan.
+- Tidak menggunakan layanan.
+
+Pastikan data tidak hilang ketika pengguna berpindah menu.
+
+Berikan status penyimpanan yang jelas.
+
+Jangan menampilkan notifikasi berhasil jika data belum benar-benar tersimpan ke server.
+
+---
+
+# 21. REKAP ABSENSI BULANAN
+
+Buat rekap absensi menyerupai struktur Excel sumber tetapi lebih modern.
+
+Kolom:
+
+- Nomor.
+- ID siswa.
+- Nama siswa.
+- Kelas.
+- Nama panggilan.
+- Jenis layanan.
+- Pengemudi.
+- Kode kendaraan.
+- Tarif jika memiliki hak akses.
+- Tanggal 1 sampai akhir bulan.
+- Subkolom B dan P setiap tanggal.
+- Total Berangkat.
+- Total Pulang.
+- Total perjalanan.
+- Kondisi BP/B/P.
+- Catatan.
+
+Gunakan:
+
+- Sticky header.
+- Sticky student identity columns.
+- Horizontal scrolling.
+- Filter.
+- Search.
+- Pagination.
+- Show/hide columns.
+- Export Excel.
+- Export PDF landscape.
+
+Warna status:
+
+- Hijau: menggunakan layanan.
+- Merah muda: tidak menggunakan layanan.
+- Kuning: perlu verifikasi.
+- Abu-abu: tidak dijadwalkan atau hari libur.
+- Putih: belum diisi.
+
+Jumlah tanggal mengikuti kalender aktual.
+
+Jangan menampilkan tanggal 31 pada bulan yang hanya memiliki 30 hari.
+
+Sediakan filter berdasarkan:
+
+- Tahun.
+- Bulan.
+- Tahun ajaran.
+- Jenjang.
+- Kendaraan.
+- Pengemudi.
+- Wilayah.
+- Jenis layanan.
+
+Admin dapat melakukan koreksi absensi melalui tabel dengan audit log.
+
+---
+
+# 22. MONITORING HARIAN
+
+Buat dashboard monitoring operasional untuk Admin GA.
+
+Tampilkan setiap kendaraan dengan informasi:
+
+- Kode kendaraan.
+- Pengemudi.
+- Pendamping.
+- Rute.
+- Jumlah siswa dijadwalkan.
+- Jumlah siswa menggunakan layanan.
+- Jumlah siswa tidak menggunakan layanan.
+- Jumlah absensi belum diisi.
+- Jumlah siswa naik kendaraan.
+- Jumlah siswa turun kendaraan.
+- Status checklist.
+- Status perjalanan.
+- Waktu pembaruan terakhir.
+- Kendala.
+
+Sediakan tampilan:
+
+- Card view.
+- Table view.
+- Filter kendaraan.
+- Filter pengemudi.
+- Filter arah perjalanan.
+- Filter status.
+
+Gunakan indikator status yang mudah dipahami.
+
+Sediakan tombol Muat Ulang.
+
+Auto-refresh bersifat opsional dengan interval yang efisien, misalnya 60–120 detik.
+
+Jangan melakukan polling Google Sheets setiap detik.
+
+---
+
+# 23. STAR CARE — STUDENT SAFETY AND ASSISTANCE
+
+Buat modul khusus pendampingan dan keselamatan siswa dengan nama STAR Care.
+
+Modul ini harus terintegrasi dengan perjalanan, kendaraan, penempatan, dan absensi.
+
+## A. Checklist sebelum perjalanan
+
+Buat checklist yang dapat dikonfigurasi Admin GA.
+
+Contoh checklist:
+
+- Kondisi ban.
+- Kondisi rem.
+- Lampu kendaraan.
+- Klakson.
+- Spion.
+- Kondisi pintu.
+- Sabuk pengaman jika tersedia atau diwajibkan.
+- Kebersihan kendaraan.
+- Ketersediaan kotak P3K.
+- Kondisi umum kendaraan.
+- Kesiapan pengemudi.
+- Kesiapan pendamping.
+- Daftar siswa.
+- Kapasitas kendaraan.
+
+Setiap item memiliki pilihan:
+
+- Baik.
+- Tidak baik.
+- Tidak berlaku.
+
+Apabila terdapat item keselamatan kritis yang tidak memenuhi ketentuan, tampilkan peringatan dan blok status siap berangkat hingga ditangani sesuai SOP sekolah.
+
+Sistem tidak boleh menyatakan kendaraan aman hanya berdasarkan checklist digital.
+
+## B. Konfirmasi siswa naik kendaraan
+
+Catat:
+
+- Student ID.
+- Trip ID.
+- Waktu naik.
+- Petugas pencatat.
+- Catatan.
+
+Pencatatan harus dilakukan ketika kendaraan berhenti dan dalam keadaan aman.
+
+## C. Konfirmasi siswa turun kendaraan
+
+Catat:
+
+- Student ID.
+- Trip ID.
+- Waktu turun.
+- Lokasi atau tujuan sesuai penugasan.
+- Petugas pencatat.
+- Catatan.
+
+## D. Serah terima siswa
+
+Sediakan konfirmasi:
+
+- Diterima pihak sekolah.
+- Diterima orang tua.
+- Diterima wali yang berwenang.
+- Serah terima sesuai pengaturan khusus siswa.
+- Belum berhasil diserahterimakan.
+
+Catat:
+
+- Nama atau identitas penerima yang relevan.
+- Waktu serah terima.
+- Petugas pencatat.
+- Status.
+- Catatan.
+
+Apabila pihak penerima tidak tersedia, tampilkan prosedur eskalasi berdasarkan SOP sekolah.
+
+Jangan otomatis menandai siswa sudah diserahterimakan berdasarkan absensi saja.
+
+## E. Pemeriksaan akhir kendaraan
+
+Sebelum perjalanan diselesaikan, pengemudi atau pendamping harus melakukan pemeriksaan fisik:
+
+- Seluruh siswa telah turun.
+- Tidak ada siswa tertinggal.
+- Seluruh status perjalanan siswa telah direkonsiliasi.
+- Tidak ada barang siswa yang tertinggal jika dapat diperiksa.
+- Kondisi kendaraan akhir telah diperiksa.
+- Kendala telah dilaporkan.
+
+Jika terdapat siswa yang tercatat naik tetapi belum turun, tampilkan peringatan kritis.
+
+Perjalanan tidak boleh diselesaikan sebelum status yang belum jelas ditangani.
+
+Jangan mengizinkan tombol Tandai Semua untuk menyelesaikan konfirmasi keselamatan tanpa verifikasi individual atau pemeriksaan yang diwajibkan SOP.
+
+## F. Catatan pendampingan
+
+Catat kebutuhan pendampingan yang relevan terhadap transportasi.
+
+Batasi akses informasi sensitif kepada petugas yang benar-benar membutuhkan.
+
+Jangan menampilkan data kesehatan atau informasi pribadi siswa secara luas.
+
+## G. Kontak darurat
+
+Sediakan kontak:
+
+- General Affairs.
+- Koordinator antar jemput.
+- Security sekolah.
+- Manajemen sekolah yang ditunjuk.
+- Kontak orang tua siswa yang sedang ditangani.
+- Kontak darurat lainnya sesuai SOP.
+
+Kontak dapat dikonfigurasi administrator.
+
+Aplikasi tidak menggantikan komunikasi langsung pada kondisi darurat.
+
+---
+
+# 24. PEMERIKSAAN DAN PERBAIKAN KENDARAAN
+
+Buat menu pemeriksaan kendaraan.
+
+Jenis pemeriksaan:
+
+- Pemeriksaan harian.
+- Pemeriksaan berkala.
+- Pemeriksaan khusus.
+- Pemeriksaan setelah insiden.
+
+Field:
+
+- Inspection ID.
+- Vehicle ID.
+- Tanggal.
+- Jenis pemeriksaan.
+- Pemeriksa.
+- Item pemeriksaan.
+- Hasil pemeriksaan.
+- Temuan.
+- Rekomendasi.
+- Status tindak lanjut.
+
+Buat menu perbaikan kendaraan.
+
+Field:
+
+- Maintenance ID.
+- Vehicle ID.
+- Tanggal pelaporan.
+- Jenis kerusakan.
+- Deskripsi.
+- Tingkat urgensi.
+- Penanggung jawab.
+- Bengkel atau pihak perbaikan.
+- Tanggal mulai.
+- Tanggal selesai.
+- Biaya jika diperlukan.
+- Status.
+- Catatan.
+
+Status:
+
+- Dilaporkan.
+- Menunggu penanganan.
+- Dalam perbaikan.
+- Selesai.
+- Perlu pemeriksaan ulang.
+
+Untuk kendaraan milik mitra, pencatatan dapat dibatasi pada monitoring kelayakan dan tindak lanjut mitra.
+
+Jangan menganggap seluruh kendaraan merupakan aset milik sekolah.
+
+---
+
+# 25. KENDARAAN PENGGANTI
+
+Buat modul Temporary Vehicle Assignment.
+
+Digunakan ketika:
+
+- Kendaraan utama rusak.
+- Kendaraan maintenance.
+- Pengemudi berhalangan.
+- Kendaraan utama tidak beroperasi.
+- Terdapat kebutuhan operasional khusus.
+
+Field:
+
+- Replacement ID.
+- Kendaraan utama.
+- Kendaraan pengganti.
+- Pengemudi utama.
+- Pengemudi pengganti.
+- Pendamping.
+- Tanggal mulai.
+- Tanggal akhir.
+- Arah perjalanan.
+- Siswa terdampak.
+- Alasan.
+- Status.
+
+Penempatan pengganti harus bersifat sementara.
+
+Setelah periode penggantian selesai, sistem kembali menggunakan penempatan normal sesuai jadwal.
+
+Riwayat absensi tetap mencatat kendaraan dan pengemudi aktual saat perjalanan dilakukan.
+
+Jangan mengubah data perjalanan historis ketika kendaraan kembali normal.
+
+---
+
+# 26. PERUBAHAN LAYANAN
+
+Buat modul pencatatan perubahan.
+
+Kategori:
+
+- Pendaftaran siswa baru.
+- Berhenti layanan.
+- Berhenti sementara.
+- Aktif kembali.
+- Perubahan alamat.
+- Perubahan kelas.
+- Perubahan kendaraan.
+- Perubahan pengemudi.
+- Perubahan rute.
+- Perubahan jenis layanan.
+- Perubahan tarif.
+
+Field:
+
+- Change ID.
+- Student ID.
+- Jenis perubahan.
+- Data sebelumnya.
+- Data baru.
+- Tanggal pengajuan.
+- Tanggal efektif.
+- Alasan.
+- Petugas pencatat.
+- Status.
+- Catatan.
+
+Perubahan harus terintegrasi dengan:
+
+- Penempatan siswa.
+- Jadwal.
+- Absensi.
+- Tarif.
+- Billing.
+
+Jangan mengubah transaksi yang sudah difinalisasi tanpa prosedur koreksi.
+
+---
+
+# 27. INCIDENT AND OPERATIONAL ISSUE REPORTING
+
+Buat modul pelaporan kendala.
+
+Kategori:
+
+- Kendaraan rusak.
+- Keterlambatan.
+- Kemacetan.
+- Pengemudi berhalangan.
+- Perubahan lokasi penjemputan.
+- Siswa tidak berada di lokasi.
+- Kendala serah terima.
+- Kendala komunikasi.
+- Kondisi darurat.
+- Insiden keselamatan.
+- Lainnya.
+
+Field:
+
+- Incident ID.
+- Tanggal.
+- Waktu.
+- Kendaraan.
+- Pengemudi.
+- Pendamping.
+- Rute.
+- Kategori.
+- Tingkat urgensi.
+- Deskripsi.
+- Siswa terdampak jika relevan.
+- Tindakan awal.
+- Penanggung jawab tindak lanjut.
+- Tindak lanjut.
+- Tanggal penyelesaian.
+- Status.
+
+Status:
+
+- Dilaporkan.
+- Dalam penanganan.
+- Menunggu tindak lanjut.
+- Selesai.
+
+Insiden kritis harus mendapatkan indikator khusus pada dashboard.
+
+Sediakan tombol menghubungi kontak darurat.
+
+Jangan menggunakan aplikasi sebagai satu-satunya mekanisme penanganan kondisi darurat.
+
+---
+
+# 28. BILLING AND FINANCE SYSTEM
+
+Buat modul keuangan yang mengacu pada struktur file Excel sumber.
+
+Data sumber mencakup:
+
+- Tarif 2026–2027.
+- Total keberangkatan.
+- Total kepulangan.
+- Total perjalanan.
+- Kondisi BP/B/P.
+- Total Tagihan Siswa.
+- Check.
+- Fee Lazuardi.
+- Keterangan.
+
+Pada file sumber terdapat formula yang menunjukkan kemungkinan tarif bertingkat serta formula tagihan dengan persentase tertentu, termasuk 75%.
+
+Terdapat juga contoh formula yang menggunakan tingkatan 100%, 60%, dan 30%.
+
+Jangan menganggap formula tersebut berlaku untuk seluruh siswa atau seluruh periode.
+
+Lakukan analisis formula dan tampilkan kepada administrator untuk konfirmasi.
+
+Jangan hardcode persentase tarif berdasarkan satu contoh formula.
+
+Sediakan billing rule builder yang dapat dikonfigurasi.
+
+Contoh metode:
+
+- Tarif tetap.
+- Persentase dari tarif dasar.
+- Jumlah hari penggunaan.
+- Jumlah perjalanan.
+- Tarif bertingkat.
+- Prorata.
+- Tarif khusus.
+- Penyesuaian manual.
+
+Administrator dapat menentukan:
+
+- Kondisi perhitungan.
+- Batas jumlah perjalanan atau hari.
+- Persentase tarif.
+- Jenis layanan.
+- Periode berlaku.
+- Prioritas aturan.
+
+Sediakan simulasi perhitungan sebelum aturan diaktifkan.
+
+---
+
+# 29. TAGIHAN BULANAN
+
+Field:
+
+- Invoice ID.
+- Nomor invoice.
+- Student ID.
+- Tahun ajaran.
+- Bulan.
+- Tahun.
+- Jenis layanan.
+- Tarif dasar.
+- Jumlah hari operasional.
+- Total berangkat.
+- Total pulang.
+- Total perjalanan.
+- Dasar penghitungan tagihan.
+- Persentase tarif jika berlaku.
+- Penyesuaian.
+- Diskon.
+- Koreksi.
+- Total tagihan.
+- Status.
+- Catatan.
+
+Workflow:
+
+1. Admin menyelesaikan absensi.
+2. Admin memverifikasi data.
+3. Finance memilih periode.
+4. Sistem menampilkan kelengkapan data.
+5. Sistem menampilkan simulasi tagihan.
+6. Finance melakukan generate draft.
+7. Finance memeriksa hasil.
+8. Finance melakukan koreksi jika diperlukan.
+9. Finance melakukan finalisasi.
+10. Sistem mengunci invoice.
+11. Invoice dapat diekspor.
+
+Status:
+
+- Draft.
+- Perlu verifikasi.
+- Perlu koreksi.
+- Terverifikasi.
+- Final.
+- Dibatalkan.
+
+Sediakan fitur:
+
+- Generate tagihan massal.
+- Generate per kendaraan.
+- Generate per pengemudi.
+- Generate per siswa.
+- Preview.
+- Koreksi individual.
+- Export Excel.
+- Export PDF.
+- Print.
+
+Invoice harus unik berdasarkan siswa dan periode, kecuali terdapat kebutuhan tagihan tambahan yang sah.
+
+Gunakan invoice items untuk merinci komponen tagihan.
+
+Generate ulang tidak boleh menghasilkan duplikasi.
+
+Simpan snapshot tarif, aturan billing, dan data yang digunakan saat finalisasi.
+
+Jangan mengubah invoice historis ketika tarif baru diterapkan.
+
+---
+
+# 30. FEE LAZUARDI
+
+Buat modul penghitungan fee Lazuardi.
+
+Field:
+
+- Fee ID.
+- Invoice ID.
+- Periode.
+- Student ID.
+- Driver ID.
+- Vehicle ID.
+- Total tagihan.
+- Dasar penghitungan fee.
+- Jenis fee.
+- Persentase fee.
+- Nominal fee.
+- Koreksi.
+- Nilai setelah pengurangan fee.
+- Status.
+- Catatan.
+
+Aturan fee dapat berbeda berdasarkan:
+
+- Pengemudi.
+- Mitra.
+- Kendaraan.
+- Jenis layanan.
+- Periode.
+- Kesepakatan khusus.
+
+Dukung:
+
+- Persentase.
+- Nominal tetap.
+- Aturan khusus.
+
+Jangan mengartikan persentase tarif 30% pada file sumber sebagai persentase fee Lazuardi tanpa konfirmasi.
+
+File sumber memiliki kolom Fee Lazuardi, tetapi aturan perhitungannya harus diverifikasi terlebih dahulu.
+
+Sediakan:
+
+- Master Fee Rules.
+- Simulasi fee.
+- Generate fee bulanan.
+- Verifikasi.
+- Koreksi.
+- Finalisasi.
+- Rekap per kendaraan.
+- Rekap per pengemudi atau mitra.
+- Rekap per periode.
+
+Simpan snapshot aturan fee pada saat finalisasi.
+
+---
+
+# 31. REKAP PENGEMUDI DAN MITRA
+
+Buat laporan keuangan berdasarkan pengemudi atau mitra.
+
+Tampilkan:
+
+- Nama pengemudi atau mitra.
+- Kode kendaraan.
+- Jumlah siswa aktif.
+- Jumlah siswa ditagihkan.
+- Total perjalanan.
+- Total tagihan siswa.
+- Total fee Lazuardi.
+- Total koreksi.
+- Nilai setelah pengurangan fee.
+- Status verifikasi.
+
+Pengaturan harus dapat menentukan apakah rekap ini hanya bersifat informatif atau digunakan dalam proses settlement.
+
+Jangan mengasumsikan sekolah menerima seluruh pembayaran siswa.
+
+Sediakan konfigurasi:
+
+- Pembayaran melalui sekolah.
+- Pembayaran langsung kepada pengemudi atau mitra.
+- Model lainnya sesuai kesepakatan.
+
+Modul harus mendukung pengaturan berbeda apabila dibutuhkan.
+
+---
+
+# 32. PAYMENT MANAGEMENT
+
+Buat modul pembayaran yang dapat diaktifkan atau dinonaktifkan.
+
+Field:
+
+- Payment ID.
+- Invoice ID.
+- Student ID.
+- Tanggal pembayaran.
+- Nominal pembayaran.
+- Metode pembayaran.
+- Penerima pembayaran.
+- Nomor referensi.
+- Petugas pencatat.
+- Catatan.
+
+Status:
+
+- Belum dibayar.
+- Dibayar sebagian.
+- Lunas.
+- Lebih bayar.
+
+Sediakan:
+
+- Pencatatan pembayaran.
+- Rekap pembayaran.
+- Rekap piutang.
+- Riwayat pembayaran.
+- Koreksi pembayaran dengan audit log.
+- Export laporan.
+
+Tidak perlu payment gateway pada tahap awal.
+
+Jika pembayaran tidak dikelola langsung oleh sekolah, fitur pembayaran dapat dibatasi menjadi pencatatan informasi atau dinonaktifkan.
+
+---
+
+# 33. IMPORT DATA EXCEL
+
+Gunakan file `RESOURCES DATA ANTARA JEMPUT.xlsx` sebagai referensi utama migrasi awal.
+
+Worksheet sumber:
+
+November 2026.
+
+File memiliki struktur header bertingkat, merged cells, data siswa, pengemudi, kode kendaraan, tarif, absensi harian, tagihan, fee, dan data historis.
+
+Buat Import Wizard.
+
+Tahapan:
+
+1. Upload file Excel.
+2. Pilih worksheet.
+3. Deteksi header.
+4. Deteksi struktur kolom.
+5. Mapping kolom.
+6. Preview.
+7. Validasi.
+8. Deteksi duplikasi.
+9. Deteksi konflik.
+10. Konfirmasi.
+11. Proses import.
+12. Hasil import.
+
+Mapping awal berdasarkan struktur file:
+
+- A: Nomor.
+- B: ID siswa.
+- C: Nama siswa.
+- D–E: Informasi kelas atau atribut tambahan, perlu konfirmasi mapping.
+- F: Nama panggilan.
+- G: Alamat.
+- H: Telepon/HP.
+- I: Tanggal mulai.
+- J: BP/B/P atau jenis layanan.
+- K: Pengemudi.
+- L: Kode mobil.
+- M: Tarif.
+- N–BW: Absensi tanggal 1–31 dengan pasangan B dan P.
+- BX: Total B.
+- BY: Total P.
+- BZ: Total perjalanan.
+- CA: Kondisi BP/B/P.
+- CB: Total Tagihan Siswa.
+- CC: Check.
+- CD: Fee Lazuardi.
+- CE: Keterangan.
+- CG: April 2025.
+- CH: Mei 2025.
+- CI: Juni 2025.
+- CJ: Keterangan historis.
+
+Mapping tersebut harus diverifikasi melalui pratinjau karena terdapat formula dan isi beberapa kolom yang mungkin tidak sepenuhnya konsisten dengan judul kolomnya.
+
+Jangan menggunakan nomor kolom secara kaku untuk file periode lainnya.
+
+Deteksi header berdasarkan nama, struktur, dan konfirmasi pengguna.
+
+Import harus mampu menangani:
+
+- Merged cells.
+- Header bertingkat.
+- Baris kosong.
+- Subtotal.
+- Formula Excel.
+- Error #REF!.
+- ID siswa kosong.
+- ID siswa sementara.
+- Nama siswa berulang.
+- Perbedaan kapitalisasi.
+- Spasi tambahan.
+- Kode kendaraan dengan status tambahan.
+- Nomor telepon dengan angka nol di depan.
+- Tanggal Excel.
+- Nilai kosong.
+- Data siswa lulus.
+- Data historis.
+
+Aturan:
+
+- Jangan mengimpor subtotal sebagai data siswa.
+- Jangan mengimpor judul kelompok sebagai data siswa.
+- Jangan menganggap sel kosong sebagai ketidakhadiran.
+- Jangan mengubah formula error menjadi nol.
+- Jangan mengeksekusi formula dari file upload secara tidak aman.
+- Jangan menggabungkan siswa hanya berdasarkan nama.
+- Jangan menghapus data lama otomatis.
+- Jangan mengimpor tanggal yang tidak valid.
+- Jangan memasukkan tanggal 31 pada November.
+- Jangan membuat invoice final dari data historis tanpa verifikasi.
+
+Gunakan tanggal periode yang dipilih administrator sebagai acuan.
+
+Jangan mengandalkan label hari pada file lama jika tidak sesuai dengan kalender sebenarnya.
+
+Sediakan pilihan konflik:
+
+- Pertahankan data lama.
+- Gunakan data baru.
+- Gabungkan profil siswa.
+- Tambahkan penempatan layanan.
+- Tambahkan riwayat.
+- Lewati.
+- Periksa manual.
+
+Sediakan mode import:
+
+- Master Data Siswa.
+- Master Data Pengemudi.
+- Master Data Kendaraan.
+- Penempatan Siswa.
+- Tarif.
+- Absensi.
+- Tagihan Historis.
+- Full Migration.
+
+Import ulang tidak boleh menghasilkan duplikasi.
+
+Sediakan import log yang menyimpan hasil proses.
+
+---
+
+# 34. DATABASE GOOGLE SHEETS
+
+Gunakan satu Google Spreadsheet utama dengan beberapa worksheet terstruktur.
+
+Gunakan nama kolom bahasa Inggris yang konsisten agar mudah digunakan dalam source code.
+
+Buat worksheet berikut.
+
+## USERS
+
+user_id, full_name, email, username, password_hash, role, driver_id, assistant_id, school_unit, status, created_at, updated_at
+
+## ROLE_PERMISSIONS
+
+permission_id, role, module, can_read, can_create, can_update, can_delete, can_export, status
+
+## STUDENTS
+
+student_id, school_student_id, full_name, nickname, school_unit, grade, class_name, academic_year, pickup_address, dropoff_address, area_id, start_date, end_date, status, notes, created_at, updated_at
+
+## GUARDIANS
+
+guardian_id, student_id, full_name, relationship, phone, whatsapp, email, is_primary, emergency_contact, authorized_receiver, status, notes
+
+## DRIVERS
+
+driver_id, full_name, nickname, phone, address, license_number, license_type, license_expiry, employment_type, start_date, status, notes
+
+## ASSISTANTS
+
+assistant_id, full_name, phone, start_date, status, notes
+
+## VEHICLES
+
+vehicle_id, vehicle_code, plate_number, brand, model, vehicle_type, year, color, capacity, ownership_type, owner_name, registration_expiry, inspection_expiry, status, notes
+
+## AREAS
+
+area_id, area_name, description, status
+
+## ROUTES
+
+route_id, route_code, route_name, area_id, vehicle_id, driver_id, assistant_id, direction, start_time, end_time, status, notes
+
+## SERVICE_TYPES
+
+service_id, service_code, service_name, direction, description, billing_method, status
+
+## TARIFFS
+
+tariff_id, tariff_name, service_id, area_id, route_id, vehicle_id, academic_year, base_amount, calculation_method, effective_from, effective_until, status
+
+## ASSIGNMENTS
+
+assignment_id, student_id, service_id, vehicle_id, driver_id, assistant_id, route_id, tariff_id, direction, pickup_order, effective_from, effective_until, status
+
+## OPERATIONAL_CALENDAR
+
+calendar_id, date, school_unit, day_type, operational_status, description
+
+## DAILY_TRIPS
+
+trip_id, date, route_id, vehicle_id, driver_id, assistant_id, direction, scheduled_start, started_at, completed_at, status, notes
+
+## DAILY_ATTENDANCE
+
+attendance_id, trip_id, student_id, assignment_id, date, direction, vehicle_id, driver_id, assistant_id, attendance_status, recorded_at, recorded_by, verification_status, verified_by, notes
+
+## STUDENT_RIDE_EVENTS
+
+event_id, trip_id, student_id, event_type, event_time, recorded_by, notes
+
+## STUDENT_HANDOVERS
+
+handover_id, trip_id, student_id, receiver_type, receiver_name, handover_time, handover_status, recorded_by, notes
+
+## SAFETY_CHECKLIST_TEMPLATES
+
+template_id, checklist_name, checklist_type, item_name, is_critical, required, sort_order, status
+
+## SAFETY_CHECKLIST_RESULTS
+
+result_id, trip_id, vehicle_id, template_id, result, recorded_by, recorded_at, notes
+
+## VEHICLE_INSPECTIONS
+
+inspection_id, vehicle_id, inspection_date, inspection_type, inspector, result, findings, recommendation, followup_status
+
+## MAINTENANCE
+
+maintenance_id, vehicle_id, reported_at, issue_type, description, priority, assigned_to, vendor_name, start_date, completed_at, cost, status, notes
+
+## VEHICLE_REPLACEMENTS
+
+replacement_id, original_vehicle_id, replacement_vehicle_id, original_driver_id, replacement_driver_id, effective_from, effective_until, direction, reason, status
+
+## SERVICE_CHANGES
+
+change_id, student_id, change_type, old_value, new_value, effective_date, reason, status, created_by, created_at
+
+## BILLING_RULES
+
+rule_id, rule_name, service_id, calculation_method, condition_type, minimum_value, maximum_value, percentage, fixed_amount, priority, effective_from, effective_until, status
+
+## INVOICES
+
+invoice_id, invoice_number, student_id, billing_period, academic_year, base_amount, adjustment_amount, discount_amount, total_amount, status, finalized_by, finalized_at
+
+## INVOICE_ITEMS
+
+invoice_item_id, invoice_id, assignment_id, tariff_snapshot, rule_snapshot, quantity, amount, notes
+
+## FEE_RULES
+
+fee_rule_id, rule_name, driver_id, vehicle_id, service_id, calculation_base, fee_type, fee_value, effective_from, effective_until, status
+
+## LAZUARDI_FEES
+
+fee_id, invoice_id, invoice_item_id, billing_period, driver_id, vehicle_id, calculation_base, rule_snapshot, fee_amount, net_amount, status
+
+## PAYMENTS
+
+payment_id, invoice_id, payment_date, amount, payment_method, payment_recipient, reference_number, recorded_by, status, notes
+
+## INCIDENTS
+
+incident_id, trip_id, incident_date, vehicle_id, driver_id, assistant_id, route_id, category, priority, description, initial_action, assigned_to, followup_action, status, resolved_at
+
+## EMERGENCY_CONTACTS
+
+contact_id, contact_name, role, phone, whatsapp, status
+
+## NOTIFICATIONS
+
+notification_id, recipient_user_id, category, title, message, related_record_id, is_read, created_at
+
+## IMPORT_LOGS
+
+import_id, file_name, worksheet_name, import_type, imported_by, imported_at, total_rows, success_rows, skipped_rows, conflict_rows, status
+
+## AUDIT_LOGS
+
+audit_id, timestamp, user_id, action, module, record_id, old_value, new_value, reason
+
+## WRITE_OPERATIONS
+
+operation_id, idempotency_key, operation_type, record_id, operation_status, created_at, completed_at, error_code
+
+## SETTINGS
+
+setting_key, setting_value, description, updated_by, updated_at
+
+Database rules:
+
+- Gunakan UUID sebagai primary key.
+- Jangan menggunakan nomor baris sebagai ID permanen.
+- Gunakan ID sebagai relasi antarworksheet.
+- Satu baris untuk satu record.
+- Satu kolom untuk satu atribut.
+- Tidak menggunakan merged cells.
+- Tanggal disimpan dalam format ISO.
+- Nomor telepon disimpan sebagai string.
+- ID eksternal disimpan sebagai string.
+- Nominal uang disimpan sebagai angka.
+- Gunakan soft delete untuk data bersejarah.
+- Tambahkan created_at, updated_at, created_by, updated_by jika relevan.
+- Gunakan version number untuk membantu mendeteksi konflik perubahan.
+
+Buat database initialization dan schema migration yang aman.
+
+Inisialisasi hanya membuat worksheet atau kolom yang belum tersedia.
+
+Jangan menghapus worksheet atau data yang sudah ada.
+
+---
+
+# 35. GOOGLE SHEETS API INTEGRATION
+
+Seluruh akses database harus melalui backend.
+
+Gunakan Google Service Account.
+
+Aktifkan Google Sheets API pada Google Cloud Project.
+
+Spreadsheet hanya dibagikan kepada akun atau service account yang berwenang.
+
+Jangan membuat spreadsheet database menjadi public.
+
+Gunakan environment variables:
+
+- GOOGLE_SPREADSHEET_ID
+- GOOGLE_CLIENT_EMAIL
+- GOOGLE_PRIVATE_KEY
+- GOOGLE_CLIENT_ID
+- GOOGLE_CLIENT_SECRET
+- AUTH_SECRET
+- AUTH_URL
+- ALLOWED_GOOGLE_DOMAIN
+
+Jika menggunakan backend Apps Script tambahan untuk serialisasi penulisan, sediakan environment variables yang sesuai untuk endpoint dan autentikasi server.
+
+Ketentuan:
+
+- Jangan menggunakan NEXT_PUBLIC untuk secret.
+- Jangan menyimpan credential di GitHub.
+- Jangan memasukkan private key ke frontend.
+- Jangan mencetak credential ke runtime logs.
+- Jangan memasukkan credential asli ke .env.example.
+- Tangani format newline private key.
+- Gunakan server-side service account authentication.
+
+Sediakan fitur administrator:
+
+- Test Connection.
+- Initialize Database.
+- Check Database Schema.
+- Database Health.
+- Riwayat error koneksi yang tidak mengandung secret.
+
+Pastikan koneksi berfungsi setelah deployment Vercel.
+
+Jangan membuat aplikasi yang hanya dapat berjalan di preview Google AI Studio.
+
+---
+
+# 36. DATABASE PERFORMANCE AND CONCURRENCY
+
+Optimalkan Google Sheets sebagai database.
+
+Gunakan:
+
+- batchGet.
+- batchUpdate.
+- Pembacaan range yang diperlukan.
+- Pagination.
+- Server-side filtering.
+- Debounced search.
+- Lazy loading.
+- Cache dengan TTL.
+- Cache invalidation.
+- Retry dengan exponential backoff.
+- Idempotency key.
+- Request deduplication.
+
+Hindari:
+
+- Membaca seluruh spreadsheet pada setiap halaman.
+- Membaca satu sel per request.
+- Menulis satu siswa per request ketika batch write memungkinkan.
+- Polling setiap detik.
+- Mengirim seluruh database ke browser.
+- Menggunakan memory lock Vercel sebagai satu-satunya mekanisme concurrency.
+
+Google Sheets tidak menyediakan transaksi dan unique constraint seperti database relasional.
+
+Untuk operasi sensitif seperti:
+
+- Submit absensi.
+- Generate invoice.
+- Import.
+- Finalisasi tagihan.
+- Pembayaran.
+- Perubahan penempatan.
+
+Gunakan mekanisme penulisan terserialisasi yang sesuai.
+
+Jika diperlukan, gunakan Google Apps Script sebagai write gateway dengan LockService, autentikasi server-to-server, validasi idempotency key, dan pembatasan akses.
+
+Jangan membuat endpoint Apps Script publik yang dapat menerima perubahan data tanpa autentikasi.
+
+Pastikan seluruh penulisan yang membutuhkan penguncian melewati mekanisme yang sama.
+
+Gunakan operation journal untuk mendeteksi operasi yang gagal sebagian.
+
+Sediakan rekonsiliasi dan recovery untuk operasi yang terhenti.
+
+Jangan memberikan klaim bahwa Google Sheets memiliki jaminan transaksi relasional.
+
+Arsipkan absensi dan event perjalanan berdasarkan periode apabila volume data mulai besar.
+
+Tetap pertahankan akses laporan historis.
+
+---
+
+# 37. SECURITY AND DATA PROTECTION
+
+STAR menyimpan data pribadi siswa, alamat rumah, nomor telepon, dan riwayat perjalanan.
+
+Keamanan wajib menjadi prioritas utama.
+
+Terapkan:
+
+- Role-based access control.
+- Record-level authorization.
+- Server-side authorization.
+- Least privilege.
+- Input validation.
+- Secure password hashing.
+- Secure cookies.
+- CSRF protection.
+- XSS protection.
+- Rate limiting.
+- Session expiration.
+- Audit logging.
+- Spreadsheet formula injection protection.
+- Export authorization.
+- Data masking.
+- Pembatasan akses berdasarkan penugasan.
+- Pengelolaan retensi data.
+
+Ketentuan:
+
+- Pengemudi hanya melihat siswa yang ditugaskan.
+- Pendamping hanya melihat siswa yang ditugaskan.
+- Data keuangan hanya dilihat role berwenang.
+- Alamat siswa tidak ditampilkan pada dashboard umum.
+- Data pribadi tidak dimasukkan ke GitHub.
+- Data asli tidak digunakan sebagai dummy data.
+- Data pribadi tidak dikirimkan ke AI eksternal.
+- Data pribadi tidak dicetak ke console logs.
+- Jangan menyimpan data sensitif di localStorage.
+- Export data sensitif harus tercatat.
+- Spreadsheet tidak boleh menggunakan akses Anyone with the link.
+- Backup tidak boleh disimpan pada folder publik.
+- Credential harus tersimpan di environment variables.
+
+Sediakan pengaturan data retention berdasarkan kebijakan sekolah.
+
+Jangan menggunakan GPS tracking, foto siswa, atau pengumpulan informasi lokasi tambahan tanpa kebutuhan yang jelas dan persetujuan sesuai kebijakan sekolah.
+
+---
+
+# 38. NOTIFICATION SYSTEM
+
+Buat in-app notification.
+
+Kategori notifikasi:
+
+- Absensi belum diisi.
+- Absensi belum disubmit.
+- Checklist belum dilakukan.
+- Checklist kritis gagal.
+- Serah terima belum lengkap.
+- Kendaraan terkendala.
+- Insiden baru.
+- SIM mendekati kedaluwarsa.
+- STNK mendekati kedaluwarsa.
+- KIR mendekati kedaluwarsa jika berlaku.
+- Perubahan penempatan.
+- Kendaraan pengganti.
+- Tagihan perlu verifikasi.
+- Fee perlu verifikasi.
+
+Sediakan notification center.
+
+Tampilkan:
+
+- Jumlah notifikasi belum dibaca.
+- Daftar notifikasi.
+- Kategori.
+- Waktu.
+- Status dibaca.
+- Tautan menuju data terkait.
+
+Email notification bersifat opsional.
+
+WhatsApp notification otomatis tidak wajib pada tahap awal.
+
+Sediakan fitur membuka draft WhatsApp secara manual tanpa mengirim pesan otomatis.
+
+---
+
+# 39. REPORTS AND EXPORT
+
+Sediakan laporan:
+
+## Laporan operasional
+
+- Daftar siswa aktif.
+- Daftar siswa berdasarkan jenjang.
+- Daftar siswa berdasarkan kendaraan.
+- Daftar siswa berdasarkan pengemudi.
+- Daftar siswa berdasarkan pendamping.
+- Daftar siswa berdasarkan wilayah.
+- Daftar siswa berdasarkan rute.
+- Daftar siswa berdasarkan jenis layanan.
+- Siswa baru dan berhenti.
+- Absensi harian.
+- Absensi bulanan.
+- Jumlah perjalanan.
+- Tingkat keterisian kendaraan.
+- Perubahan layanan.
+- Kendaraan pengganti.
+
+## Laporan STAR Care
+
+- Checklist keselamatan.
+- Pemeriksaan kendaraan.
+- Serah terima siswa.
+- Rekap pendampingan.
+- Insiden.
+- Kendala perjalanan.
+- Tindak lanjut.
+- Kelengkapan dokumen kendaraan dan pengemudi.
+
+## Laporan keuangan
+
+- Tagihan bulanan.
+- Tagihan per kendaraan.
+- Tagihan per pengemudi.
+- Tagihan per jenjang.
+- Fee Lazuardi.
+- Rekap mitra.
+- Koreksi tagihan.
+- Pembayaran.
+- Piutang.
+
+Seluruh laporan harus memiliki filter.
+
+Sediakan:
+
+- Export Excel.
+- Export PDF.
+- Print.
+
+Format PDF:
+
+- Logo STAR.
+- Logo Lazuardi jika tersedia.
+- Judul laporan.
+- Periode.
+- Tanggal cetak.
+- Ringkasan.
+- Tabel profesional.
+- Nomor halaman.
+- Identitas pencetak.
+
+Gunakan orientasi landscape apabila jumlah kolom banyak.
+
+Sediakan export absensi bulanan yang menyerupai format Excel operasional sumber.
+
+---
+
+# 40. EXECUTIVE DASHBOARD
+
+Buat dashboard ringkas khusus Manajemen Sekolah dan General Affairs Manager.
+
+Tampilkan KPI:
+
+- Jumlah siswa aktif.
+- Jumlah kendaraan aktif.
+- Tingkat keterisian kendaraan.
+- Persentase kelengkapan absensi.
+- Persentase perjalanan selesai.
+- Persentase checklist keselamatan lengkap.
+- Persentase serah terima yang tercatat lengkap.
+- Jumlah kendala operasional.
+- Jumlah insiden.
+- Jumlah tindak lanjut belum selesai.
+- Total tagihan.
+- Total fee Lazuardi.
+- Tren pertumbuhan peserta.
+
+Sediakan perbandingan:
+
+- Bulan berjalan dengan bulan sebelumnya.
+- Semester berjalan.
+- Tahun ajaran berjalan.
+- Tren bulanan.
+
+Definisi setiap KPI harus transparan.
+
+Contoh:
+
+Kelengkapan absensi = jumlah absensi yang telah terisi dibagi jumlah absensi yang dijadwalkan.
+
+Tingkat keterisian kendaraan = jumlah penumpang yang ditugaskan pada suatu perjalanan dibagi kapasitas kendaraan yang tersedia.
+
+Jika data belum tersedia, tampilkan Belum Ada Data, bukan 0% secara otomatis.
+
+Sediakan export Executive Summary satu halaman.
+
+---
+
+# 41. AUDIT LOG
+
+Catat aktivitas penting:
+
+- Login.
+- Login gagal.
+- Tambah pengguna.
+- Perubahan role.
+- Perubahan data siswa.
+- Perubahan pengemudi.
+- Perubahan pendamping.
+- Perubahan kendaraan.
+- Perubahan rute.
+- Perubahan penempatan.
+- Submit absensi.
+- Koreksi absensi.
+- Perubahan checklist.
+- Koreksi serah terima.
+- Perubahan tarif.
+- Generate tagihan.
+- Koreksi tagihan.
+- Finalisasi tagihan.
+- Perubahan fee.
+- Pencatatan pembayaran.
+- Import.
+- Export.
+- Backup.
+- Restore.
+
+Audit log mencatat:
+
+- User ID.
+- Nama pengguna.
+- Waktu.
+- Modul.
+- Action.
+- Record ID.
+- Nilai sebelum.
+- Nilai sesudah.
+- Alasan.
+
+Jangan menyimpan password, token, atau credential pada audit log.
+
+Batasi akses audit log.
+
+Pengguna biasa tidak boleh menghapus audit log.
+
+---
+
+# 42. BACKUP AND DATA MANAGEMENT
+
+Sediakan fitur:
+
+- Backup manual.
+- Export database.
+- Backup per worksheet.
+- Riwayat backup.
+- Restore dengan preview.
+- Konfirmasi restore.
+- Arsip berdasarkan bulan.
+- Arsip berdasarkan tahun ajaran.
+- Pemeriksaan data duplikat.
+- Pemeriksaan data tidak lengkap.
+
+Simpan backup pada Google Drive atau lokasi lain yang memiliki kontrol akses sesuai kebijakan sekolah.
+
+Jika menggunakan Google Drive API, gunakan permission dan scope minimum yang dibutuhkan.
+
+Sebelum restore, wajib membuat backup data saat ini.
+
+Jangan menghapus data lama ketika membuat tahun ajaran baru.
+
+Sediakan fitur rollover tahun ajaran.
+
+Data yang dapat disalin:
+
+- Siswa aktif yang telah diverifikasi.
+- Pengemudi aktif.
+- Pendamping aktif.
+- Kendaraan aktif.
+- Wilayah.
+- Rute.
+- Jenis layanan.
+- Tarif setelah dikonfirmasi.
+
+Jangan menyalin invoice dan absensi ke tahun ajaran baru.
+
+---
+
+# 43. APPLICATION SETTINGS
+
+Buat halaman pengaturan.
+
+Pengaturan umum:
+
+- Nama aplikasi.
+- Logo.
+- Nama organisasi.
+- Tagline.
+- Tahun ajaran aktif.
+- Bulan operasional.
+- Timezone.
+- Format tanggal.
+- Mata uang.
+- Kontak General Affairs.
+
+Pengaturan operasional:
+
+- Jenis layanan.
+- Hari operasional.
+- Penggunaan pendamping.
+- Penggunaan checklist.
+- Penggunaan konfirmasi naik/turun.
+- Penggunaan serah terima.
+- Aturan kapasitas.
+- Prosedur koreksi absensi.
+- Aturan kendaraan pengganti.
+
+Pengaturan keuangan:
+
+- Metode billing.
+- Aturan tarif.
+- Aturan fee.
+- Model pembayaran.
+- Periode finalisasi.
+- Format nomor invoice.
+- Penggunaan modul pembayaran.
+
+Pengaturan keamanan:
+
+- Session duration.
+- Password policy.
+- Hak akses.
+- Export permissions.
+- Retensi data.
+- Audit log.
+
+Pengaturan notifikasi:
+
+- Pengingat absensi.
+- Pengingat dokumen.
+- Pengingat checklist.
+- Pengingat verifikasi.
+- Notifikasi insiden.
+
+Sediakan feature toggle untuk modul yang belum digunakan.
+
+---
+
+# 44. MOBILE INTERFACE FOR DRIVERS AND ASSISTANTS
+
+Buat halaman khusus pengemudi dan pendamping yang mobile-first.
+
+Jangan menggunakan sidebar ERP yang kompleks.
+
+Home screen menampilkan:
+
+- Nama pengguna.
+- Kendaraan.
+- Rute.
+- Jadwal hari ini.
+- Status perjalanan.
+- Jumlah siswa.
+- Status checklist.
+
+Gunakan menu utama:
+
+1. Perjalanan Hari Ini.
+2. Absensi Berangkat.
+3. Absensi Pulang.
+4. STAR Care.
+5. Lapor Kendala.
+6. Riwayat.
+
+Gunakan tombol besar dan mudah disentuh.
+
+Sediakan kartu siswa yang ringkas.
+
+Tampilkan nama panggilan dengan jelas.
+
+Gunakan indikator Ya, Tidak, dan Belum Diisi.
+
+Sediakan progress bar pengisian absensi.
+
+Berikan konfirmasi sebelum submit.
+
+Tampilkan waktu terakhir data berhasil disimpan.
+
+Optimalkan untuk koneksi internet yang lambat.
+
+Jangan mewajibkan pengisian formulir panjang ketika pengemudi sedang menjalankan perjalanan.
+
+Tampilkan pengingat bahwa pengemudi tidak boleh menggunakan aplikasi ketika sedang mengemudikan kendaraan.
+
+---
+
+# 45. DEPLOYMENT TO GITHUB AND VERCEL
+
+Siapkan source code lengkap.
+
+Sertakan:
+
+- package.json.
+- .gitignore.
+- .env.example.
+- README.md.
+- TypeScript configuration.
+- Next.js configuration.
+- Vercel configuration jika diperlukan.
+- Database initialization script.
+- Schema migration script.
+- Authentication configuration.
+- API routes.
+- Validation schema.
+- Error handling.
+- Test scripts.
+
+README harus menjelaskan:
+
+1. Cara menjalankan aplikasi lokal.
+2. Cara membuat Google Cloud Project.
+3. Cara mengaktifkan Google Sheets API.
+4. Cara membuat Service Account.
+5. Cara mendapatkan credential.
+6. Cara membuat Google Spreadsheet.
+7. Cara memberikan akses spreadsheet kepada Service Account.
+8. Cara mengatur Google OAuth.
+9. Cara mengatur redirect URI.
+10. Cara menghubungkan repository GitHub.
+11. Cara membuat project Vercel.
+12. Cara memasukkan environment variables.
+13. Cara melakukan deployment.
+14. Cara membuat akun Super Admin pertama secara aman.
+15. Cara melakukan import awal.
+16. Cara melakukan backup.
+17. Cara mengatasi error koneksi.
+
+Usulan domain production:
+
+https://star.lazuardi.sch.id
+
+Pastikan Google OAuth mendukung domain production dan callback URL yang benar.
+
+Jangan menyimpan credential ke repository GitHub.
+
+Jangan melakukan deployment otomatis pada branch pengembangan tanpa persetujuan.
+
+Gunakan development branch untuk pengembangan dan pengujian.
+
+Pastikan production build berhasil sebelum deployment.
+
+---
+
+# 46. ERROR HANDLING
+
+Sediakan error handling yang jelas.
+
+Tangani:
+
+- Google Sheets API unavailable.
+- Rate limit.
+- Invalid credential.
+- Spreadsheet tidak ditemukan.
+- Worksheet belum tersedia.
+- Permission denied.
+- Login gagal.
+- Session expired.
+- Data tidak valid.
+- Data duplikat.
+- Konflik update.
+- Import gagal.
+- Submit absensi gagal.
+- Generate invoice gagal.
+- Operasi gagal sebagian.
+- Internet terputus.
+
+Tampilkan pesan yang mudah dipahami.
+
+Contoh:
+
+"Data belum berhasil disimpan. Silakan periksa koneksi internet dan coba kembali."
+
+Jangan menampilkan private key, token, stack trace, atau detail internal yang sensitif pada pengguna.
+
+Gunakan request ID untuk membantu troubleshooting administrator.
+
+Sediakan retry yang aman dan tidak menyebabkan duplikasi.
+
+---
+
+# 47. TESTING AND QUALITY ASSURANCE
+
+Buat pengujian untuk:
+
+- Login Google.
+- Login internal.
+- Hak akses setiap role.
+- Pembatasan akses data siswa.
+- Penempatan siswa.
+- Penempatan berbeda untuk B dan P.
+- Perubahan kendaraan.
+- Kendaraan pengganti.
+- Absensi harian.
+- Submit absensi ganda.
+- Koreksi absensi.
+- Kalender Februari.
+- Kalender bulan 30 hari.
+- Kalender bulan 31 hari.
+- Checklist keselamatan.
+- Konfirmasi siswa naik dan turun.
+- Serah terima.
+- Pemeriksaan akhir kendaraan.
+- Perhitungan tarif.
+- Tarif bertingkat.
+- Generate invoice.
+- Koreksi invoice.
+- Finalisasi invoice.
+- Perhitungan fee.
+- Import Excel.
+- Import ulang.
+- Konflik data.
+- Formula error.
+- Export Excel.
+- Export PDF.
+- Backup.
+- Restore.
+- Concurrent writes.
+- Google Sheets rate limit.
+- Production deployment.
+
+Gunakan data pengujian fiktif.
+
+Jangan memasukkan nama dan alamat siswa asli ke test fixtures.
+
+Jangan mengklaim pengujian berhasil apabila belum benar-benar dijalankan.
+
+---
+
+# 48. DEVELOPMENT ROADMAP
+
+Bangun aplikasi secara bertahap.
+
+## Phase 1 — Foundation
+
+- Project setup.
+- Google Sheets connection.
+- Database initialization.
+- Authentication.
+- User roles.
+- Permission management.
+- Application layout.
+- Navigation.
+- Basic dashboard.
+
+## Phase 2 — Master Data
+
+- Students.
+- Guardians.
+- Drivers.
+- Assistants.
+- Vehicles.
+- Areas.
+- Routes.
+- Service types.
+- Tariffs.
+- Import Excel.
+
+## Phase 3 — Daily Operations
+
+- Student assignments.
+- Operational calendar.
+- Daily trips.
+- Daily attendance.
+- Monthly attendance.
+- Monitoring.
+- Service changes.
+- Replacement vehicles.
+
+## Phase 4 — STAR Care
+
+- Safety checklist.
+- Student ride events.
+- Student handover.
+- Final vehicle inspection.
+- Vehicle inspections.
+- Maintenance monitoring.
+- Incident reporting.
+- Emergency contacts.
+
+## Phase 5 — Finance
+
+- Billing rules.
+- Invoice generation.
+- Invoice correction.
+- Fee Lazuardi.
+- Driver and partner recap.
+- Payment management.
+
+## Phase 6 — Reports and Optimization
+
+- Reports.
+- Executive dashboard.
+- Excel export.
+- PDF export.
+- Notifications.
+- Audit log.
+- Backup.
+- Performance optimization.
+- Security testing.
+
+## Phase 7 — Production Readiness
+
+- End-to-end testing.
+- Database validation.
+- Production build.
+- Vercel configuration.
+- OAuth configuration.
+- User acceptance test.
+- Deployment readiness.
+
+Jangan membuat seluruh modul hanya sebagai halaman kosong.
+
+Setiap phase harus menghasilkan fitur yang benar-benar berfungsi.
+
+Jika ada modul yang belum selesai, tandai secara transparan dan jangan tampilkan sebagai fitur siap pakai.
+
+---
+
+# 49. ACCEPTANCE CRITERIA
+
+STAR dianggap siap digunakan apabila:
+
+1. Aplikasi dapat dijalankan di Vercel.
+2. Login Google berhasil.
+3. Login internal berhasil.
+4. Google Sheets dapat dibaca dan ditulis melalui backend.
+5. Data tidak hilang setelah refresh atau redeployment.
+6. Setiap role memiliki hak akses yang benar.
+7. Siswa dapat diimpor dari Excel.
+8. Import ulang tidak menghasilkan duplikasi.
+9. Pengemudi dapat ditugaskan ke kendaraan.
+10. Pendamping dapat ditugaskan jika diperlukan.
+11. Siswa dapat memiliki kendaraan berbeda untuk B dan P.
+12. Penempatan memiliki tanggal efektif.
+13. Kapasitas kendaraan dapat dipantau.
+14. Pengemudi dapat mengisi absensi melalui smartphone.
+15. Admin dapat melihat monitoring harian.
+16. Rekap absensi bulanan dapat dibuat otomatis.
+17. Pengemudi tidak dapat melihat data siswa di luar penugasan.
+18. Checklist keselamatan dapat diisi.
+19. Status siswa naik dan turun dapat dicatat.
+20. Serah terima dapat dikonfirmasi.
+21. Pemeriksaan akhir kendaraan dapat dilakukan.
+22. Kendala dapat dilaporkan.
+23. Kendaraan pengganti dapat digunakan tanpa mengubah riwayat lama.
+24. Tagihan dapat dihitung menggunakan aturan yang dikonfirmasi.
+25. Fee Lazuardi dapat dihitung menggunakan aturan yang dikonfirmasi.
+26. Generate ulang tidak menyebabkan invoice duplikat.
+27. Invoice final tidak berubah karena tarif baru.
+28. Export Excel berfungsi.
+29. Export PDF berfungsi.
+30. Audit log berfungsi.
+31. Backup berfungsi.
+32. Credential tidak terekspos.
+33. Konflik penulisan dapat dideteksi dan ditangani.
+34. Tidak ada data pribadi siswa dalam source code.
+35. Production build berhasil.
+36. Tidak ada tombol aktif yang hanya berfungsi sebagai placeholder.
+
+---
+
+# 50. FINAL DEVELOPMENT INSTRUCTIONS
+
+Jadikan seluruh spesifikasi ini sebagai Master Requirement Document pengembangan STAR Lazuardi.
+
+Sebelum melakukan implementasi:
+
+1. Analisis struktur file Excel sumber.
+2. Tampilkan mapping data.
+3. Identifikasi data tidak lengkap.
+4. Identifikasi potensi duplikasi.
+5. Identifikasi formula bermasalah.
+6. Identifikasi aturan tarif yang membutuhkan konfirmasi.
+7. Identifikasi aturan fee yang membutuhkan konfirmasi.
+8. Buat database schema.
+9. Buat application architecture.
+10. Buat workflow setiap role.
+11. Buat struktur navigasi.
+12. Buat implementation plan.
+
+Jangan mengasumsikan aturan tarif, billing, fee, atau arti B+/P+ yang belum dikonfirmasi.
+
+Gunakan sample data fiktif selama pengembangan.
+
+Prioritaskan kesederhanaan penggunaan bagi pengemudi dan pendamping.
+
+Prioritaskan keamanan informasi siswa.
+
+Prioritaskan efisiensi penggunaan Google Sheets API.
+
+Pastikan aplikasi dapat berjalan secara independen setelah dipindahkan dari Google AI Studio ke GitHub dan Vercel.
+
+Pertahankan nama STAR — Student Transportation & Assisted Rides pada seluruh halaman aplikasi.
+
+Mulai implementasi dari Phase 1 dan Phase 2.
+
+Setelah foundation stabil, lanjutkan phase berikutnya secara berurutan tanpa menghilangkan master requirement ini.
+
+Target akhir adalah aplikasi STAR Lazuardi yang profesional, aman, terintegrasi, mudah digunakan, dan mendukung operasional General Affairs secara berkelanjutan.

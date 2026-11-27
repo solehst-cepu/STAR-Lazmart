@@ -1,0 +1,8 @@
+{
+  "name": "STAR — Student Transportation & Assisted Rides",
+  "description": "Sistem informasi terintegrasi General Affairs Lazuardi untuk manajemen layanan antar jemput, transportasi, pendampingan, keselamatan siswa, dan penagihan berbasis Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
