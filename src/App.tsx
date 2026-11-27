@@ -28,6 +28,7 @@ const AppContent: React.FC = () => {
   const [authStatus, setAuthStatus] = useState<AuthStatusResponse | null>(null);
   const [bootstrap, setBootstrap] = useState<BootstrapResponse | null>(null);
   const [loadingAuth, setLoadingAuth] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [currentPath, setCurrentPath] = useState<string>(readHashPath);
 
   useEffect(() => {
@@ -44,6 +45,7 @@ const AppContent: React.FC = () => {
 
   const loadSessionAndBootstrap = useCallback(async () => {
     setLoadingAuth(true);
+    setAuthError(null);
     try {
       const status = await apiFetch<AuthStatusResponse>('/api/auth/status');
       setAuthStatus(status);
@@ -54,7 +56,9 @@ const AppContent: React.FC = () => {
         setBootstrap(null);
       }
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Gagal memeriksa sesi aplikasi.', 'error');
+      const msg = err instanceof Error ? err.message : 'Gagal memeriksa sesi aplikasi.';
+      setAuthError(msg);
+      showToast(msg, 'error');
     } finally {
       setLoadingAuth(false);
     }
@@ -100,7 +104,7 @@ const AppContent: React.FC = () => {
     await loadSessionAndBootstrap();
   };
 
-  if (loadingAuth || !authStatus) {
+  if (loadingAuth) {
     return (
       <div className="min-h-screen bg-[#142B4A] text-white flex flex-col items-center justify-center p-6">
         <StarLogo size={52} />
@@ -108,6 +112,31 @@ const AppContent: React.FC = () => {
           STAR — Student Transportation &amp; Assisted Rides
         </p>
         <p className="mt-1 text-xs text-slate-300">Memuat workspace operasional Lazuardi...</p>
+      </div>
+    );
+  }
+
+  if (!authStatus) {
+    return (
+      <div className="min-h-screen bg-[#142B4A] text-white flex flex-col items-center justify-center p-6">
+        <div className="w-full max-w-md bg-white text-slate-800 rounded-2xl p-6 shadow-xl border border-slate-200 text-center">
+          <div className="flex justify-center">
+            <StarLogo size={48} />
+          </div>
+          <h1 className="mt-3 font-display font-bold text-base text-[#142B4A]">
+            Koneksi ke Layanan STAR Terkendala
+          </h1>
+          <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+            {authError || 'Layanan API belum merespons. Pastikan deploy backend dan konfigurasi server sudah aktif.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => loadSessionAndBootstrap()}
+            className="mt-5 px-4 py-2 text-xs font-semibold bg-[#1755CE] text-white rounded-lg hover:bg-blue-700"
+          >
+            Muat Ulang
+          </button>
+        </div>
       </div>
     );
   }
