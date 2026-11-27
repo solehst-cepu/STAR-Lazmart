@@ -17,10 +17,18 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
       const remainingQs = params.toString();
       const cleanSubpath = rewrittenPath.replace(/^\/+/, '');
       req.url = `/api/${cleanSubpath}${remainingQs ? `?${remainingQs}` : ''}`;
-    } else if (pathname === '/api/index') {
+    } else if (
+      pathname === '/api/index' ||
+      pathname === '/api/index.js' ||
+      pathname === '/api/index.mjs'
+    ) {
       req.url = `/api${rawUrl.slice(qIndex)}`;
     }
-  } else if (rawUrl === '/api/index') {
+  } else if (
+    rawUrl === '/api/index' ||
+    rawUrl === '/api/index.js' ||
+    rawUrl === '/api/index.mjs'
+  ) {
     req.url = '/api';
   }
 

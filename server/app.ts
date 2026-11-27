@@ -39,6 +39,12 @@ export function createStarApp() {
   app.use('/api', apiRouter);
   app.use('/api', financeAdminRouter);
 
+  app.use('/api', (req: Request, res: Response) => {
+    res.status(404).json({
+      error: `Endpoint API tidak ditemukan: ${req.method} ${req.originalUrl || req.url}`,
+    });
+  });
+
   // Final JSON error handler so API errors never leak raw HTML 500
   app.use((err: unknown, _req: Request, res: Response, _next: express.NextFunction) => {
     const message = err instanceof Error ? err.message : 'Terjadi kesalahan internal pada server.';
